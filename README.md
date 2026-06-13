@@ -1,6 +1,6 @@
 # 🎟️ Event Management System
 
--A backend system for managing events end-to-end — from creation
+-A backend system for managing events end-to-end from creation
 and capacity control to registrations, ticketing, and automated
 notifications. Built with Java 17 + Spring Boot 3.5, PostgreSQL,
 and Redis. Handles real-world engineering challenges including
