@@ -1,9 +1,13 @@
 # 🎟️ Event Management System
 
-A production-grade backend system built with **Java 17 + Spring Boot 3.5** for managing events end-to-end — from creation and capacity control to registrations, ticketing, and automated notifications.
-
-> Designed with real-world engineering challenges in mind: concurrent seat reservation, waitlist promotion logic, role-gated access, async email processing, and JWT-based stateless authentication.
-
+A backend system for managing events end-to-end — from creation
+and capacity control to registrations, ticketing, and automated
+notifications. Built with Java 17 + Spring Boot 3.5, PostgreSQL,
+and Redis. Handles real-world engineering challenges including
+concurrent seat reservation with row-level locking, waitlist
+promotion, JWT-based stateless authentication with token
+blacklisting, async email processing with retry queue, and
+role-based access control for Admin, Organiser, and Attendee.
 ---
 
 ## 🏗️ System Architecture
@@ -120,6 +124,27 @@ A production-grade backend system built with **Java 17 + Spring Boot 3.5** for m
 - Search published events by **title, venue, price range, date range**
 - Full pagination support with configurable **sort by field and direction**
 
+### 8. 🏥 Health & Monitoring
+- **Spring Boot Actuator** exposes health endpoint at `/actuator/health`
+- Automatically monitors:
+    - PostgreSQL database connectivity
+    - Redis connectivity
+    - Disk space
+    - Application status
+- Returns `UP` or `DOWN` per component — useful for load balancers
+  and deployment pipelines to verify service health before routing traffic
+
+**Sample Response:**
+```json
+{
+    "status": "UP",
+    "components": {
+        "db": { "status": "UP" },
+        "redis": { "status": "UP" },
+        "diskSpace": { "status": "UP" }
+    }
+}
+```
 ---
 
 ## ⚙️ Non-Trivial Engineering Decisions
